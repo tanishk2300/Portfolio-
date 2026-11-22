@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tanishk | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <div class="logo">Tanishk</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-text">
+          <p class="eyebrow">Hello, I am</p>
+          <h1>Tanishk</h1>
+          <h2>Search Engine Developer & Web Designer</h2>
+          <p class="hero-description">
+            I build modern digital experiences, intelligent search tools, and clean user-friendly interfaces for brands and startups.
+          </p>
+
+          <div class="search-box" aria-label="Portfolio search">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search my work..."
+              aria-label="Search portfolio"
+            />
+            <button id="searchBtn" type="button">Search</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="profile-badge">AI</div>
+          <h3>Portfolio Snapshot</h3>
+          <ul>
+            <li>3+ Years building UI</li>
+            <li>Responsive websites</li>
+            <li>Search-based experiences</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="section container">
+        <div class="section-title">
+          <p>About Me</p>
+          <h3>Turning ideas into useful digital products</h3>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <p>
+              I am a creative developer focused on building elegant, fast, and user-centered web experiences that solve real problems.
+            </p>
+          </div>
+          <div class="about-card highlight">
+            <p>
+              My work combines web design, front-end development, and smart search features that help users find information quickly and intuitively.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section container">
+        <div class="section-title">
+          <p>Projects</p>
+          <h3>Featured work</h3>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card" data-keywords="search engine landing page ai website">
+            <span class="tag">Search</span>
+            <h4>Search Engine UI</h4>
+            <p>Designed a clean search website interface with smart layout and results filtering.</p>
+          </article>
+
+          <article class="project-card" data-keywords="portfolio website design personal branding">
+            <span class="tag">Portfolio</span>
+            <h4>Personal Portfolio</h4>
+            <p>Built a responsive portfolio to showcase projects, skills, and creative work.</p>
+          </article>
+
+          <article class="project-card" data-keywords="ecommerce store design online shop">
+            <span class="tag">E-Commerce</span>
+            <h4>Shopfront Design</h4>
+            <p>Created a conversion-focused storefront experience with mobile-first layouts.</p>
+          </article>
+
+          <article class="project-card" data-keywords="dashboard analytics web app admin">
+            <span class="tag">Dashboard</span>
+            <h4>Analytics Dashboard</h4>
+            <p>Developed a dashboard concept for tracking data, metrics, and insights efficiently.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section container">
+        <div class="section-title">
+          <p>Skills</p>
+          <h3>Tools I use</h3>
+        </div>
+        <div class="skills-row">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>React</span>
+          <span>UI/UX</span>
+          <span>Search</span>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-content">
+        <p>© 2026 Tanishk</p>
+        <a href="mailto:tanishk@example.com">tanishk@example.com</a>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>
