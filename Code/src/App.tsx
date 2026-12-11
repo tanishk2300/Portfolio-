@@ -1,7 +1,11 @@
+// `BASE_URL` is `/` while developing locally and `/Portfolio-/` on GitHub Pages.
+// Keeping public assets behind this helper prevents broken image links after deployment.
+const imagePath = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`
+
 const projects = [
-  { number: '01', title: 'Stone & stories', type: 'Architecture', image: '/images/frame-tree.jpeg' },
-  { number: '02', title: 'A moment, held', type: 'Culture', image: '/images/frame-culture-new.jpeg' },
-  { number: '03', title: 'The golden hour', type: 'Light & place', image: '/images/frame-fort-gate.jpeg' },
+  { number: '01', title: 'Stone & stories', type: 'Architecture', image: imagePath('frame-tree.jpeg') },
+  { number: '02', title: 'A moment, held', type: 'Culture', image: imagePath('frame-culture-new.jpeg') },
+  { number: '03', title: 'The golden hour', type: 'Light & place', image: imagePath('frame-fort-gate.jpeg') },
 ]
 
 const packages = [
@@ -44,14 +48,14 @@ export default function App() {
       </header>
       <section className="hero shell slide-hero">
       <div className="hero-masthead">
-        <img className="hero-image" src="/images/hero-portrait.png" alt="Tanishk Jangid wearing sunglasses" />
+        <img className="hero-image" src={imagePath('hero-portrait.png')} alt="Tanishk Jangid wearing sunglasses" />
         <div className="hero-gradient" />
         <div className="hero-identity"><Eyebrow>Cinematographer &amp; editor</Eyebrow><h1>Tanishk Jangid</h1></div>
       </div>
       <div className="hero-footer"><Eyebrow>Independent creative / portfolio</Eyebrow><Eyebrow>A different way of seeing.</Eyebrow><Eyebrow>Scroll to discover ↓</Eyebrow></div>
       </section>
     </section>
-    <section className="about shell site-slide slide-about" id="about"><div className="about-layout"><div className="about-feature"><img className="portrait" src="/images/intro-fire.jpeg" alt="A person sitting beside a fire" /><div className="intro-card"><Eyebrow>Framing stories. Creating feeling.</Eyebrow><p>I turn moments into images,<br />and images into stories.</p><SectionLink className="light-button" target="work">Explore my work <Arrow /></SectionLink></div></div><div className="about-copy"><Eyebrow>01 / Behind the frame</Eyebrow><h2>A feeling.<br />Before a frame.</h2><p>I&apos;m Tanishk Jangid, a cinematographer and editor. I bring a visual story together — from the first frame to the final cut.</p><div className="tags"><span>Cinematography</span><span>Editing</span><span>Visual stories</span></div><img className="detail-still" src="/images/detail-phone.jpeg" alt="A hand holding a camera phone" /></div></div></section>
+    <section className="about shell site-slide slide-about" id="about"><div className="about-layout"><div className="about-feature"><img className="portrait" src={imagePath('intro-fire.jpeg')} alt="A person sitting beside a fire" /><div className="intro-card"><Eyebrow>Framing stories. Creating feeling.</Eyebrow><p>I turn moments into images,<br />and images into stories.</p><SectionLink className="light-button" target="work">Explore my work <Arrow /></SectionLink></div></div><div className="about-copy"><Eyebrow>01 / Behind the frame</Eyebrow><h2>A feeling.<br />Before a frame.</h2><p>I&apos;m Tanishk Jangid, a cinematographer and editor. I bring a visual story together — from the first frame to the final cut.</p><div className="tags"><span>Cinematography</span><span>Editing</span><span>Visual stories</span></div><img className="detail-still" src={imagePath('detail-phone.jpeg')} alt="A hand holding a camera phone" /></div></div></section>
     <section className="work shell section site-slide slide-work" id="work"><div className="section-heading"><div><Eyebrow>02 / The portfolio</Eyebrow><h2>Selected frames</h2></div><p>A few things that caught my eye.<br />Photography, places and the details in between.</p></div><div className="project-grid">{projects.map((project) => <article className="project" key={project.number}><img src={project.image} alt="" /><div className="project-info"><h3>{project.title}</h3><span>{project.number}</span></div><Eyebrow>{project.type}</Eyebrow></article>)}</div><div className="work-foot"><Eyebrow>Motion work</Eyebrow><span>Film projects &amp; links coming soon</span></div></section>
     <section className="package-area site-slide slide-packages" id="packages"><div className="shell section packages"><div className="section-heading"><div><Eyebrow>03 / Packages</Eyebrow><h2>Your vision. My craft.</h2></div><p>A starting point for your project.<br />Package scope and prices to be confirmed.</p></div><div className="package-grid">{packages.map((item, index) => <article className={`package-card ${index === 2 ? 'featured' : ''}`} key={item.title}><Eyebrow>{item.label}</Eyebrow><h3>{item.title}</h3><p>{item.intro}</p><strong>Custom quote</strong><Eyebrow>Price to be added</Eyebrow><ul>{item.items.map((entry) => <li key={entry}>{entry}</li>)}</ul><Eyebrow>Sample scope · to be confirmed</Eyebrow><SectionLink target="contact">Discuss this package <Arrow /></SectionLink></article>)}</div><p className="package-note">Have something different in mind? Let&apos;s build a package around your project.</p></div></section>
     <section className="process shell section site-slide slide-process"><Eyebrow>04 / The process</Eyebrow><h2>Good work starts<br />with a conversation.</h2><div className="process-grid">{['Share the vision|Tell me your idea, references, timeline and what you need.', 'Make a plan|We shape the creative approach, scope and quote together.', 'Bring it to life|From the shoot to the edit, we build a story with intention.'].map((item, index) => { const [title, text] = item.split('|'); return <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article> })}</div></section>
