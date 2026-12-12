@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
-
 // `BASE_URL` is `/` while developing locally and `/Portfolio-/` on GitHub Pages.
 // Keeping public assets behind this helper prevents broken image links after deployment.
 const imagePath = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`
@@ -8,16 +6,6 @@ const projects = [
   { number: '01', title: 'Where the light stayed', type: 'Architecture', image: imagePath('frame-tree.jpeg') },
   { number: '02', title: 'A moment, held close', type: 'Culture', image: imagePath('frame-culture-new.jpeg') },
   { number: '03', title: 'The warmth after sunset', type: 'Light & place', image: imagePath('frame-fort-gate.jpeg') },
-]
-
-const workLines = [
-  'Every story begins with a glance.',
-  'Then the rhythm finds its way in.',
-  'A cut becomes a breath.',
-  'Light gives the memory a shape.',
-  'Silence makes room for meaning.',
-  'The feeling stays after the frame.',
-  'And the story keeps moving.',
 ]
 
 const packages = [
@@ -48,43 +36,6 @@ function SectionLink({ children, className, target }: { children: React.ReactNod
   }
 
   return <a className={className} href={href} onClick={goToSection}>{children}</a>
-}
-
-function WorkFlow() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-  const tileRows = Array.from({ length: 5 }, (_, row) => Array.from({ length: 8 }, (_, index) => ({ ...projects[(row * 2 + index) % projects.length], key: `${row}-${index}` })))
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    if (!('IntersectionObserver' in window)) {
-      setIsVisible(true)
-      return
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true)
-        observer.disconnect()
-      }
-    }, { threshold: 0.16 })
-
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
-
-  return <section ref={sectionRef} className={`work work-flow site-slide ${isVisible ? 'is-visible' : ''}`} id="work" aria-label="Selected work">
-    <div className="work-tile-field" aria-hidden="true">
-      {tileRows.map((row, rowIndex) => <div className="work-tile-row" key={rowIndex}>
-        {row.map((project) => <div className="work-tile" key={project.key}><img src={project.image} alt="" /></div>)}
-      </div>)}
-    </div>
-    <div className="work-flow-lines" aria-label="The editorial approach">
-      {workLines.map((line) => <p className="work-flow-line" key={line}>{line}</p>)}
-    </div>
-  </section>
 }
 
 export default function App() {
@@ -119,7 +70,11 @@ export default function App() {
       </div>
     </section>
 
-    <WorkFlow />
+    <section className="work shell section site-slide slide-work" id="work">
+      <div className="section-heading"><div><Eyebrow>02 / Selected work</Eyebrow><h2>Frames that stay.</h2></div><p>A collection of glances, places and pauses.<br />The kind of details that ask you to look twice.</p></div>
+      <div className="project-grid">{projects.map((project) => <article className="project" key={project.number}><img src={project.image} alt="" /><div className="project-info"><h3>{project.title}</h3><span>{project.number}</span></div><Eyebrow>{project.type}</Eyebrow></article>)}</div>
+      <div className="work-foot"><Eyebrow>Moving stories</Eyebrow><span>More films are on their way — made slowly, felt deeply.</span></div>
+    </section>
 
     <section className="package-area site-slide slide-packages" id="packages">
       <div className="shell section packages">
