@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+
 // `BASE_URL` is `/` while developing locally and `/Portfolio-/` on GitHub Pages.
 // Keeping public assets behind this helper prevents broken image links after deployment.
 const imagePath = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`
@@ -38,15 +40,55 @@ function SectionLink({ children, className, target }: { children: React.ReactNod
   return <a className={className} href={href} onClick={goToSection}>{children}</a>
 }
 
+function subscribeToNavigation(notify: () => void) {
+  window.addEventListener('hashchange', notify)
+  return () => window.removeEventListener('hashchange', notify)
+}
+
+function WorkGallery() {
+  const title = useRef<HTMLHeadingElement>(null)
+
+  useLayoutEffect(() => {
+    title.current?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
+  return <main className="site-main">
+    <header className="site-header shell">
+      <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
+      <a className="nav-button" href="#top">← Back to portfolio</a>
+    </header>
+    <section className="work shell section" aria-labelledby="gallery-title">
+      <div className="section-heading">
+        <div>
+          <Eyebrow>02 / Selected work</Eyebrow>
+          <h1 id="gallery-title" tabIndex={-1} ref={title}>Frames that stay.</h1>
+        </div>
+        <p>A collection of glances, places and pauses.<br />The kind of details that ask you to look twice.</p>
+      </div>
+      <div className="project-grid">
+        {projects.map((project) => <article className="project" key={project.number}>
+          <img src={project.image} alt={project.title} />
+          <div className="project-info"><h3>{project.title}</h3><span>{project.number}</span></div>
+          <Eyebrow>{project.type}</Eyebrow>
+        </article>)}
+      </div>
+      <div className="work-foot"><Eyebrow>Moving stories</Eyebrow><span>More films are on their way — made slowly, felt deeply.</span></div>
+    </section>
+  </main>
+}
+
 export default function App() {
+  const viewingWork = useSyncExternalStore(subscribeToNavigation, () => window.location.hash === '#work')
+  if (viewingWork) return <WorkGallery />
   return <main className="site-main">
     <section id="top" className="home-slide site-slide">
       <header className="site-header shell">
         <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
         <nav aria-label="Primary navigation">
-          <SectionLink target="work">Films</SectionLink><SectionLink target="about">Story</SectionLink><SectionLink target="packages">Collaborate</SectionLink><SectionLink className="nav-button" target="contact">Start a story <Arrow /></SectionLink>
+          <a href="#work">Work</a><SectionLink target="about">Story</SectionLink><SectionLink target="packages">Collaborate</SectionLink><SectionLink className="nav-button" target="contact">Start a story <Arrow /></SectionLink>
         </nav>
-        <span className="menu-label">Menu</span>
+        <a className="menu-label nav-button" href="#work">Work</a>
       </header>
       <section className="hero shell slide-hero">
         <div className="hero-masthead">
@@ -62,18 +104,12 @@ export default function App() {
       <div className="about-layout">
         <div className="about-feature">
           <img className="portrait" src={imagePath('intro-fire.jpeg')} alt="A person sitting beside a fire" />
-          <div className="intro-card"><Eyebrow>Finding the pulse. Holding the feeling.</Eyebrow><p>I gather the small moments<br />and let them breathe into stories.</p><SectionLink className="light-button" target="work">See the films <Arrow /></SectionLink></div>
+          <div className="intro-card"><Eyebrow>Finding the pulse. Holding the feeling.</Eyebrow><p>I gather the small moments<br />and let them breathe into stories.</p><a className="light-button" href="#work">View my work <Arrow /></a></div>
         </div>
         <div className="about-copy">
           <Eyebrow>01 / The heart behind the frame</Eyebrow><h2>An emotion.<br />Before a cut.</h2><p>I&apos;m Tanishk Jangid — a cinematographer and editor drawn to the pause between moments. I shape images, sound and silence into stories that feel honest long after the screen goes dark.</p><div className="tags"><span>Cinematic editing</span><span>Visual memory</span><span>Stories with soul</span></div><img className="detail-still" src={imagePath('detail-phone.jpeg')} alt="A hand holding a camera phone" />
         </div>
       </div>
-    </section>
-
-    <section className="work shell section site-slide slide-work" id="work">
-      <div className="section-heading"><div><Eyebrow>02 / Selected work</Eyebrow><h2>Frames that stay.</h2></div><p>A collection of glances, places and pauses.<br />The kind of details that ask you to look twice.</p></div>
-      <div className="project-grid">{projects.map((project) => <article className="project" key={project.number}><img src={project.image} alt="" /><div className="project-info"><h3>{project.title}</h3><span>{project.number}</span></div><Eyebrow>{project.type}</Eyebrow></article>)}</div>
-      <div className="work-foot"><Eyebrow>Moving stories</Eyebrow><span>More films are on their way — made slowly, felt deeply.</span></div>
     </section>
 
     <section className="package-area site-slide slide-packages" id="packages">

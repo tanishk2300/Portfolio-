@@ -55,6 +55,7 @@ nav a:hover { color: #efede7; }
 .detail-still { border-radius: 4px; height: 423px; margin-top: 10px; object-fit: cover; object-position: center 29%; width: 100%; }
 
 .work.section { padding-block: 52px; }
+.work h1 { font-size: clamp(3rem, 6vw, 4.5rem); }
 .section-heading { align-items: end; display: flex; gap: 20px; justify-content: space-between; }
 .section-heading h2 { flex: 1; }
 .section-heading > p { color: #a3a39e; font-size: 16px; line-height: 1.5; margin: 0; width: 360px; }
