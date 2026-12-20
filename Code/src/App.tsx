@@ -34,7 +34,7 @@ function SectionLink({ children, className, target }: { children: React.ReactNod
     if (!section) return
 
     window.history.replaceState(null, '', href)
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    section.scrollIntoView({ block: 'start' })
   }
 
   return <a className={className} href={href} onClick={goToSection}>{children}</a>
@@ -45,6 +45,34 @@ function subscribeToNavigation(notify: () => void) {
   return () => window.removeEventListener('hashchange', notify)
 }
 
+// Each page mounts its own main element, including the separate Work gallery.
+function observeReveals(main: HTMLElement | null) {
+  if (!main || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const items = main.querySelectorAll(`
+    .about-feature, .about-copy, .section-heading, .project, .work-foot,
+    .package-card, .package-note, .process > h2, .process-grid article,
+    .details-faq, .policy-card, .contact h2, .contact-links
+  `)
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      target.classList.replace('reveal-pending', 'reveal-in')
+      observer.unobserve(target)
+    }
+  })
+
+  items.forEach(item => {
+    item.classList.add('reveal-pending')
+    observer.observe(item)
+  })
+
+  return () => {
+    observer.disconnect()
+    items.forEach(item => item.classList.remove('reveal-pending', 'reveal-in'))
+  }
+}
+
 function WorkGallery() {
   const title = useRef<HTMLHeadingElement>(null)
 
@@ -53,7 +81,7 @@ function WorkGallery() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  return <main className="site-main">
+  return <main className="site-main" ref={observeReveals}>
     <header className="site-header shell">
       <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
       <a className="nav-button" href="#top">← Back to portfolio</a>
@@ -81,7 +109,7 @@ function WorkGallery() {
 export default function App() {
   const viewingWork = useSyncExternalStore(subscribeToNavigation, () => window.location.hash === '#work')
   if (viewingWork) return <WorkGallery />
-  return <main className="site-main">
+  return <main className="site-main" ref={observeReveals}>
     <section id="top" className="home-slide site-slide">
       <header className="site-header shell">
         <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
