@@ -1,14 +1,10 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
+import { SelectedWork } from './SelectedWork'
+import { Artists } from './Artists'
 
 // `BASE_URL` is `/` while developing locally and `/Portfolio-/` on GitHub Pages.
 // Keeping public assets behind this helper prevents broken image links after deployment.
 const imagePath = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`
-
-const projects = [
-  { number: '01', title: 'Where the light stayed', type: 'Architecture', image: imagePath('frame-tree.jpeg') },
-  { number: '02', title: 'A moment, held close', type: 'Culture', image: imagePath('frame-culture-new.jpeg') },
-  { number: '03', title: 'The warmth after sunset', type: 'Light & place', image: imagePath('frame-fort-gate.jpeg') },
-]
 
 const packages = [
   { label: '01 / Capture', title: 'The First Frame', intro: 'For ideas waiting to become something you can feel.', items: ['Creative listening & planning', 'Cinematic capture', 'Footage shaped for the edit'] },
@@ -19,7 +15,7 @@ const packages = [
 const faqs = [
   ['How do we begin?', 'Send me the feeling, the idea or even the unfinished thought. Email tanishk2300@gmail.com or message @07_pbx on Instagram, and we will find the frame together.'],
   ['Can we make something just for us?', 'Always. Every story arrives differently, so we can shape a custom mix of filming and editing around what yours needs.'],
-  ['Where can I watch the films?', 'New film projects and viewing links are being gathered for this space. Until then, the work is still unfolding.'],
+  ['Where can I watch the films?', 'Open Selected work to watch a short campus scene and explore the photographs behind the projects.'],
 ]
 
 function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="eyebrow">{children}</p> }
@@ -50,7 +46,8 @@ function observeReveals(main: HTMLElement | null) {
   if (!main || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   const items = main.querySelectorAll(`
-    .about-feature, .about-copy, .section-heading, .project, .work-foot,
+    .about-feature, .about-copy, .section-heading,
+    .work-intro, .work-carousel, .work-strip, .artists,
     .package-card, .package-note, .process > h2, .process-grid article,
     .details-faq, .policy-card, .contact h2, .contact-links
   `)
@@ -74,35 +71,13 @@ function observeReveals(main: HTMLElement | null) {
 }
 
 function WorkGallery() {
-  const title = useRef<HTMLHeadingElement>(null)
-
-  useLayoutEffect(() => {
-    title.current?.focus({ preventScroll: true })
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [])
-
-  return <main className="site-main" ref={observeReveals}>
+  return <main className="site-main work-page" ref={observeReveals}>
     <header className="site-header shell">
       <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
-      <a className="nav-button" href="#top">← Back to portfolio</a>
+      <a className="work-back" href="#top"><span aria-hidden="true">←</span> Back to portfolio</a>
     </header>
-    <section className="work shell section" aria-labelledby="gallery-title">
-      <div className="section-heading">
-        <div>
-          <Eyebrow>02 / Selected work</Eyebrow>
-          <h1 id="gallery-title" tabIndex={-1} ref={title}>Frames that stay.</h1>
-        </div>
-        <p>A collection of glances, places and pauses.<br />The kind of details that ask you to look twice.</p>
-      </div>
-      <div className="project-grid">
-        {projects.map((project) => <article className="project" key={project.number}>
-          <img src={project.image} alt={project.title} />
-          <div className="project-info"><h3>{project.title}</h3><span>{project.number}</span></div>
-          <Eyebrow>{project.type}</Eyebrow>
-        </article>)}
-      </div>
-      <div className="work-foot"><Eyebrow>Moving stories</Eyebrow><span>More films are on their way — made slowly, felt deeply.</span></div>
-    </section>
+    <SelectedWork standalone />
+    <Artists />
   </main>
 }
 
@@ -139,6 +114,8 @@ export default function App() {
         </div>
       </div>
     </section>
+
+    <SelectedWork />
 
     <section className="package-area site-slide slide-packages" id="packages">
       <div className="shell section packages">
