@@ -63,6 +63,7 @@ nav a:hover { color: #efede7; }
 .slide-hero, .slide-work, .slide-process, .slide-details { display: flex; flex-direction: column; justify-content: center; }
 .slide-packages, .slide-contact { align-items: center; display: flex; }
 .slide-packages > .packages, .slide-contact > .shell { width: 100%; }
+.slide-contact + footer { scroll-snap-align: end; }
 
 .hero { display: flex; flex-direction: column; gap: 18px; padding-bottom: 96px; padding-top: 0; }
 .hero-masthead { background: #141414; border-radius: 6px; height: min(650px, calc(100svh - 198px)); min-height: 520px; overflow: hidden; position: relative; }

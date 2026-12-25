@@ -18,9 +18,9 @@ const photos = {
 type Photo = keyof typeof photos
 const sequence = Object.keys(photos) as Photo[]
 const projects = [
-  { title: 'The golden hour', photo: 'fort', category: 'Architecture', description: 'The last stretch of sunlight moves across the stone walls of the fort.', tags: ['Amber stone', 'Dusk'] },
-  { title: 'Where the light stayed', photo: 'tree', category: 'Light & place', description: 'A break in the canopy brings a quiet courtyard into focus.', tags: ['Natural light', 'Courtyard'] },
-  { title: 'By the fire', photo: 'fire', category: 'Documentary', description: 'A man leans closer to the flames. For a moment, his face fills the dark.', tags: ['Firelight', 'Portrait'] },
+  { title: 'The golden hour', photo: 'fort', category: 'Architecture', description: 'The last stretch of sunlight moves across the stone walls of the fort.' },
+  { title: 'Where the light stayed', photo: 'tree', category: 'Light & place', description: 'A break in the canopy brings a quiet courtyard into focus.' },
+  { title: 'By the fire', photo: 'fire', category: 'Documentary', description: 'A man leans closer to the flames. For a moment, his face fills the dark.' },
 ] as const
 
 // Detail crops open their full composition in the viewer.
@@ -155,7 +155,7 @@ function PhotoViewer({ initial, close }: { initial: Photo, close: () => void }) 
   </dialog>
 }
 
-function ProjectCarousel({ open, standalone }: { open: (photo: Photo) => void; standalone: boolean }) {
+function ProjectCarousel({ open }: { open?: (photo: Photo) => void }) {
   const [center, setCenter] = useState(1)
   const track = useRef<HTMLDivElement>(null)
   const direction = useRef(0)
@@ -193,16 +193,19 @@ function ProjectCarousel({ open, standalone }: { open: (photo: Photo) => void; s
           const project = projects[index]
           const spare = Math.abs(offset) === 2
           const hidden = spare || (mobile && offset !== 0)
-          return <button type="button" key={spare ? offset : project.photo} className="work-card"
-            inert={hidden} aria-hidden={hidden} onClick={() => open(project.photo)} aria-label={'View ' + project.title}>
+          const key = spare ? offset : project.photo
+          const props = { className: 'work-card', inert: hidden, 'aria-hidden': hidden }
+          const content = <>
             <span className="work-count">0{index + 1} / 03</span>
             <span className="work-open" aria-hidden="true">↗</span>
-            <img src={media + 'thumbs/' + project.photo + '.webp'} alt="" />
+            <img src={media + project.photo + '.webp'} loading={open ? 'eager' : 'lazy'} alt="" />
             <span className="work-title">{project.title}</span>
             <span className="work-category">{project.category}</span>
             <span className="work-description">{project.description}</span>
-            {!standalone && <span className="work-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</span>}
-          </button>
+          </>
+          return open
+            ? <button key={key} {...props} type="button" onClick={() => open(project.photo)} aria-label={'View ' + project.title}>{content}</button>
+            : <a key={key} {...props} href="#work" aria-label={project.title + ' — View selected work'}>{content}</a>
         })}
       </div>
     </div>
@@ -214,42 +217,22 @@ function ProjectCarousel({ open, standalone }: { open: (photo: Photo) => void; s
 export function SelectedWork({ standalone = false }: { standalone?: boolean }) {
   const [opened, setOpened] = useState<Photo | null>(null)
   const Heading = standalone ? 'h1' : 'h2'
-  const heading = useRef<HTMLHeadingElement>(null)
-  useLayoutEffect(() => {
-    if (standalone) {
-      const oldTitle = document.title
-      document.title = "Selected Work — Tanishk Jangid"
-      heading.current?.focus({ preventScroll: true })
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      return () => { document.title = oldTitle }
-    }
-  }, [standalone])
-
-  return <section className="selected-work" id="selected-work" aria-labelledby="gallery-title">
+  return <section className={standalone ? 'selected-work' : 'selected-work work-preview'} id="selected-work" aria-labelledby="gallery-title">
     <header className="work-intro">
-      {standalone ? <>
-        <Heading id="gallery-title" ref={heading} tabIndex={-1}>
-          <span>Selected</span>{' '}<span>work</span>
-        </Heading>
-        <p>The stories I find in changing light.</p>
-      </> : <>
-        <p className="work-chip">Selected work</p>
-        <Heading id="gallery-title" ref={heading} tabIndex={-1}>
-          <span>The <em>stories</em> I find</span>{' '}
-          <span>in <em>changing light.</em></span>
-        </Heading>
-        <p>I look for the moment light changes a scene.<br />Sometimes it lasts an hour. Sometimes it’s gone in a second.</p>
-      </>}
+      <Heading id="gallery-title" tabIndex={-1}>
+        <span>Selected</span>{' '}<span>work</span>
+      </Heading>
+      <p>The stories I find in changing light.</p>
     </header>
-    <ProjectCarousel open={setOpened} standalone={standalone} />
-    <div className="work-reel">
+    <ProjectCarousel open={standalone ? setOpened : undefined} />
+    {standalone && <div className="work-reel">
       {strips.map((row, rowIndex) => <div key={rowIndex} className="work-strip">
         {row.map(([photo, crop = photo]) => photo === 'campus' ? <CampusLoop key={photo} suspended={!!opened} /> :
           <button type="button" key={crop} onClick={() => setOpened(photo)}>
             <img loading="lazy" src={media + 'thumbs/' + crop + '.webp'} alt={photos[photo]} />
           </button>)}
       </div>)}
-    </div>
+    </div>}
     {opened && <PhotoViewer initial={opened} close={() => setOpened(null)} />}
   </section>
 }

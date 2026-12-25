@@ -1,16 +1,11 @@
-import { useSyncExternalStore } from 'react'
+import { useLayoutEffect, useSyncExternalStore } from 'react'
 import { SelectedWork } from './SelectedWork'
 import { Artists } from './Artists'
+import { About, Packages, PageHeader, PageFooter, packages } from './PortfolioPages'
 
 // `BASE_URL` is `/` while developing locally and `/Portfolio-/` on GitHub Pages.
 // Keeping public assets behind this helper prevents broken image links after deployment.
 const imagePath = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`
-
-const packages = [
-  { label: '01 / Capture', title: 'The First Frame', intro: 'For ideas waiting to become something you can feel.', items: ['Creative listening & planning', 'Cinematic capture', 'Footage shaped for the edit'] },
-  { label: '02 / Shape', title: 'The Rhythm', intro: 'For raw moments that need a heartbeat, a pace and a home.', items: ['Thoughtful footage review', 'Emotion-led edit', 'Colour, sound & final polish'] },
-  { label: '03 / Create', title: 'The Whole Story', intro: 'For films made with one feeling carried from first light to final frame.', items: ['Creative direction', 'Cinematography & editing', 'A considered final delivery'] },
-]
 
 const faqs = [
   ['How do we begin?', 'Send me the feeling, the idea or even the unfinished thought. Email tanishk2300@gmail.com or message @07_pbx on Instagram, and we will find the frame together.'],
@@ -48,6 +43,7 @@ function observeReveals(main: HTMLElement | null) {
   const items = main.querySelectorAll(`
     .about-feature, .about-copy, .section-heading,
     .work-intro, .work-carousel, .work-strip, .artists,
+    .profile-intro, .field-note, .service, .booking, .page-invite,
     .package-card, .package-note, .process > h2, .process-grid article,
     .details-faq, .policy-card, .contact h2, .contact-links
   `)
@@ -70,26 +66,45 @@ function observeReveals(main: HTMLElement | null) {
   }
 }
 
-function WorkGallery() {
-  return <main className="site-main work-page" ref={observeReveals}>
-    <header className="site-header shell">
-      <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
-      <a className="work-back" href="#top"><span aria-hidden="true">←</span> Back to portfolio</a>
-    </header>
-    <SelectedWork standalone />
-    <Artists />
-  </main>
+// Fragment routes also work on the project's GitHub Pages subpath.
+function currentPage() {
+  switch (window.location.hash) {
+    case '#work': return 'work'
+    case '#story':
+    case '#about': return 'about'
+    case '#collaborate':
+    case '#packages': return 'packages'
+    default: return 'home'
+  }
 }
 
+const titles = { home: 'Cinematographer & Editor', work: 'Selected Work', about: 'About', packages: 'Packages' }
+
 export default function App() {
-  const viewingWork = useSyncExternalStore(subscribeToNavigation, () => window.location.hash === '#work')
-  if (viewingWork) return <WorkGallery />
-  return <main className="site-main" ref={observeReveals}>
+  const page = useSyncExternalStore(subscribeToNavigation, currentPage)
+  useLayoutEffect(() => {
+    document.title = titles[page] + ' — Tanishk Jangid'
+    if (page === 'home' && window.location.hash === '#contact') {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' })
+    } else if (page !== 'home' || window.location.hash === '#top') {
+      document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true })
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [page])
+
+  if (page !== 'home') return <main key={page} className={`site-main inner-page ${page}-page`} ref={observeReveals} tabIndex={-1}>
+    <PageHeader page={page} />
+    {page === 'work' && <><SelectedWork standalone /><Artists /></>}
+    {page === 'about' && <About />}
+    {page === 'packages' && <Packages />}
+    <PageFooter />
+  </main>
+  return <main className="site-main" ref={observeReveals} tabIndex={-1}>
     <section id="top" className="home-slide site-slide">
       <header className="site-header shell">
         <a className="brand" href="#top">TANISHK JANGID<sup>®</sup></a>
         <nav aria-label="Primary navigation">
-          <a href="#work">Work</a><SectionLink target="about">Story</SectionLink><SectionLink target="packages">Collaborate</SectionLink><SectionLink className="nav-button" target="contact">Start a story <Arrow /></SectionLink>
+          <a href="#work">Work</a><a href="#about" aria-label="Story — About">Story</a><a href="#packages" aria-label="Collaborate — Packages">Collaborate</a><SectionLink className="nav-button" target="contact">Start a story <Arrow /></SectionLink>
         </nav>
         <a className="menu-label nav-button" href="#work">Work</a>
       </header>
@@ -103,23 +118,23 @@ export default function App() {
       </section>
     </section>
 
-    <section className="about shell site-slide slide-about" id="about">
+    <section className="about shell site-slide slide-about" id="home-story">
       <div className="about-layout">
         <div className="about-feature">
           <img className="portrait" src={imagePath('intro-fire.jpeg')} alt="A person sitting beside a fire" />
           <div className="intro-card"><Eyebrow>Finding the pulse. Holding the feeling.</Eyebrow><p>I gather the small moments<br />and let them breathe into stories.</p><a className="light-button" href="#work">View my work <Arrow /></a></div>
         </div>
         <div className="about-copy">
-          <Eyebrow>01 / The heart behind the frame</Eyebrow><h2>An emotion.<br />Before a cut.</h2><p>I&apos;m Tanishk Jangid — a cinematographer and editor drawn to the pause between moments. I shape images, sound and silence into stories that feel honest long after the screen goes dark.</p><div className="tags"><span>Cinematic editing</span><span>Visual memory</span><span>Stories with soul</span></div><img className="detail-still" src={imagePath('detail-phone.jpeg')} alt="A hand holding a camera phone" />
+          <Eyebrow>01 / The heart behind the frame</Eyebrow><h2><a href="#about" aria-label="About Tanishk">An emotion.<br />Before a cut.</a></h2><p>I&apos;m Tanishk Jangid — a cinematographer and editor drawn to the pause between moments. I shape images, sound and silence into stories that feel honest long after the screen goes dark.</p><div className="tags"><span>Cinematic editing</span><span>Visual memory</span><span>Stories with soul</span></div><img className="detail-still" src={imagePath('detail-phone.jpeg')} alt="A hand holding a camera phone" />
         </div>
       </div>
     </section>
 
     <SelectedWork />
 
-    <section className="package-area site-slide slide-packages" id="packages">
+    <section className="package-area site-slide slide-packages" id="home-packages">
       <div className="shell section packages">
-        <div className="section-heading"><div><Eyebrow>03 / Ways to create</Eyebrow><h2>Your feeling.<br />My frame.</h2></div><p>Every project begins with a conversation.<br />Together, we find the shape it wants to take.</p></div>
+        <div className="section-heading"><div><Eyebrow>03 / Ways to create</Eyebrow><h2><a href="#packages" aria-label="View packages">Your feeling.<br />My frame.</a></h2></div><p>Every project begins with a conversation.<br />Together, we find the shape it wants to take.</p></div>
         <div className="package-grid">{packages.map((item, index) => <article className={`package-card ${index === 2 ? 'featured' : ''}`} key={item.title}><Eyebrow>{item.label}</Eyebrow><h3>{item.title}</h3><p>{item.intro}</p><strong>Made around your story</strong><Eyebrow>A personal quote, after we talk</Eyebrow><ul>{item.items.map((entry) => <li key={entry}>{entry}</li>)}</ul><Eyebrow>Every scope is shaped with care</Eyebrow><SectionLink target="contact">Begin the conversation <Arrow /></SectionLink></article>)}</div>
         <p className="package-note">If your idea does not fit a box, it is probably worth making. Let&apos;s build the right shape for it.</p>
       </div>
