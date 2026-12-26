@@ -231,7 +231,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   }
   .work-strip > button, .work-strip:nth-child(2) > button { width: 100%; aspect-ratio: 1; border-radius: 14px; }
   .work-strip:first-child > :first-child, .work-strip:first-child > :nth-child(4), .work-strip:first-child > :last-child,
-  .work-strip:last-child > :first-child, .work-strip:last-child > :nth-child(4), .work-strip:last-child > :last-child,
+  .work-strip:last-child > :first-child, .work-strip:last-child > :nth-child(2), .work-strip:last-child > :last-child,
   .work-strip:nth-child(2) > :first-child { display: none; }
   .work-strip:nth-child(2) { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .campus-loop { grid-column: 1/-1; grid-row: 1; width: 100%; border-radius: 16px; }

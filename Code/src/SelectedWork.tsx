@@ -13,6 +13,7 @@ const photos = {
   flowers: 'Two sunflowers wrapped in black paper',
   palace: 'The illuminated façade of Hawa Mahal at dusk',
   hills: 'Sunlit houses on a ridge beneath misty mountains',
+  sunset: 'A lone figure beneath a tree on a city street at sunset',
   lamps: 'Globe lamps and hanging flowers beside a garden path',
 }
 type Photo = keyof typeof photos
@@ -27,7 +28,7 @@ const projects = [
 const strips = [
   [['lamps','pots'], ['portrait'], ['hills'], ['fire','firelight'], ['flowers'], ['garden'], ['fort','watchtower']],
   [['garden','blue'], ['palace'], ['campus'], ['tree'], ['camera']],
-  [['palace','arches'], ['fort'], ['lamps'], ['garden','hands'], ['fire'], ['gate'], ['tree','sunburst']],
+  [['palace','arches'], ['fort'], ['lamps'], ['sunset'], ['fire'], ['gate'], ['tree','sunburst']],
 ] as const
 
 function Chevron({ back = false }: { back?: boolean }) {
